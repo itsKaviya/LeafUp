@@ -1,0 +1,381 @@
+/* ======================================= */
+/* 3. DASHBOARD STYLES (for dashboard.html) */
+/* ======================================= */
+
+/* Reusing colors from :root */
+
+.dashboard-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f7fcf7; /* Very light green background */
+    min-height: 100vh;
+    position: relative; /* For absolute positioning of background elements */
+    overflow: hidden; /* Hide anything outside the main container */
+}
+
+/* --- Dashboard Header --- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0 30px 0;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+}
+
+.avatar-placeholder {
+    width: 50px;
+    height: 50px;
+    background-color: #f0e68c; /* Khaki/Yellow color for avatar */
+    border-radius: 50%;
+    border: 2px solid var(--main-green);
+    margin-right: 10px;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.username {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--dark-green);
+}
+
+.role {
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.eco-score {
+    padding: 5px 15px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.score-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--main-green);
+}
+
+
+/* --- Dashboard Content Grid --- */
+.dashboard-content-grid {
+    display: grid;
+    /* Defines the structure: 1fr (Task/Badge/Learning), 1fr (Forest/Leaderboard) */
+    grid-template-columns: 1.2fr 1fr; 
+    gap: 20px;
+}
+
+.dashboard-panel {
+    background-color: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    min-height: 80px; /* Default height for smaller panels */
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-panel h3 {
+    color: var(--dark-green);
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.arrow-icon {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--main-green);
+    margin-left: 5px;
+}
+
+/* --- Today's Task Panel --- */
+.panel-task {
+    grid-column: 1 / 2;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.task-box {
+    margin-bottom: 15px;
+}
+
+.task-item-placeholder {
+    height: 35px;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid transparent;
+}
+
+.active-task {
+    border: 3px solid var(--main-green);
+    background-color: #ffffff;
+}
+
+.view-all-button {
+    background-color: var(--main-green);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+/* --- My Forest Panel --- */
+.panel-forest {
+    grid-column: 2 / 3;
+    min-height: 250px;
+    text-align: center;
+}
+
+.forest-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.carousel-arrow {
+    font-size: 30px;
+    color: var(--main-green);
+    cursor: pointer;
+    font-weight: 300;
+}
+
+.tree-icon-placeholder {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+    /* Placeholder for the tree image */
+    background-image: url('https://i.imgur.com/example-tree.png'); /* Replace with your actual Neem tree image */
+    background-size: cover;
+    background-color: #ccffcc;
+    border-radius: 50%;
+}
+
+.tree-display h4 {
+    color: var(--dark-green);
+    margin: 5px 0;
+}
+
+.tree-display p {
+    font-size: 12px;
+    color: #666;
+}
+
+
+/* --- Icon/Label Panels (Badges, Quests, Event Map, Community) --- */
+.panel-badges, .panel-quests, .panel-quests-2, .panel-event-map, .panel-community {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 15px;
+    cursor: pointer;
+}
+
+.icon-label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: bold;
+    color: var(--dark-green);
+}
+
+.icon-badge, .icon-quest, .icon-map {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+/* Specific positioning for these panels */
+.panel-badges { grid-column: 1 / 2; }
+.panel-quests { grid-column: 2 / 3; }
+.panel-quests-2 { /* This is the 3rd quest panel shown */
+    grid-column: 2 / 3;
+    /* You might adjust your grid template based on desired layout */
+    /* For now, let's make it a single quest panel and adjust layout below */
+}
+/* Re-adjusting the grid layout for the screenshot: */
+.dashboard-content-grid {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns */
+    grid-template-areas: 
+        "task forest forest"
+        "badge quest1 quest2"
+        "learn learn leaderboard"
+        "map community leaderboard";
+}
+
+.panel-task { grid-area: task; }
+.panel-forest { grid-area: forest; }
+.panel-badges { grid-area: badge; }
+.panel-quests { grid-area: quest1; }
+.panel-quests-2 { grid-area: quest2; }
+.panel-leaderboard { grid-area: leaderboard; }
+.panel-learn-play { grid-area: learn; }
+.panel-event-map { grid-area: map; }
+.panel-community { grid-area: community; }
+
+
+/* --- Learn and Play Panel --- */
+.panel-learn-play {
+    grid-column: 1 / 3; /* Span across the first two columns */
+    text-align: center;
+}
+
+.learn-play-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.learn-play-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+.icon-box {
+    width: 70px;
+    height: 70px;
+    background-color: #e6ffe6;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.icon-box .icon {
+    font-size: 30px;
+    color: var(--dark-green);
+}
+
+.item-label {
+    font-size: 14px;
+    color: #666;
+}
+
+
+/* --- Leaderboard Panel --- */
+.panel-leaderboard {
+    grid-column: 3 / 4;
+    min-height: 400px; /* Adjust height to fill space */
+}
+
+.leaderboard-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.leaderboard-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-weight: 500;
+    color: var(--dark-green);
+}
+
+.leaderboard-item:last-child {
+    border-bottom: none;
+}
+
+.lb-avatar {
+    width: 20px;
+    height: 20px;
+    background-color: #ccc;
+    border-radius: 50%;
+    margin: 0 10px;
+}
+
+.lb-score {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--main-green);
+    font-weight: bold;
+}
+
+.view-leaderboard-button {
+    background-color: var(--main-green);
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    width: 100%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+}
+
+/* --- Background Leaf Graphics --- */
+.background-leaves {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    /* Replace with your actual leaf background image */
+    background-image: url('https://i.imgur.com/example-leaf-pattern.png'); 
+    background-size: cover;
+    opacity: 0.1; /* Make them subtle */
+    pointer-events: none; /* Make them unclickable */
+    z-index: 0;
+}
+
+.top-right {
+    top: 0;
+    right: 0;
+    transform: rotate(90deg);
+}
+
+.bottom-left {
+    bottom: 0;
+    left: 0;
+    transform: rotate(-45deg);
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .dashboard-content-grid {
+        /* Switch to a single-column layout on smaller screens */
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "task"
+            "forest"
+            "badge" 
+            "quest1"
+            "quest2"
+            "learn"
+            "leaderboard"
+            "map" 
+            "community";
+    }
+    
+    .panel-forest {
+        min-height: auto;
+    }
+}

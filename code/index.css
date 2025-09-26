@@ -1,0 +1,228 @@
+/* Custom Properties for easy color changes */
+:root {
+    --light-green: #e9f5e9; /* Header background color */
+    --main-green: #5cb85c; /* Button and highlight color (a nice, vibrant green) */
+    --dark-green: #387038; /* Create Account button color */
+    --text-color: #333;
+    --link-color: #5cb85c;
+    --signup-link-color: #387038; 
+    --font-family: Arial, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background-color: #f0f0f0; 
+    color: var(--text-color);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 400px; 
+    margin-top: 40px; 
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 40px; /* Space at the bottom for long sign-up form */
+}
+
+/* Header/Top Section Styling (Same as before) */
+.header {
+    background-color: var(--light-green);
+    padding: 20px 0 30px 0;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo-placeholder {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px auto;
+    /* Simulate the logo image */
+    background-image: url('https://i.imgur.com/example-of-tree-logo.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.header h1 {
+    font-size: 24px;
+    color: var(--dark-green); 
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.header p {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Main Auth Box */
+.auth-box {
+    padding: 0 20px 20px 20px; /* Adjusted padding */
+}
+
+/* Role Selector Tabs (Same as before) */
+.role-selector {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0 10px 0; /* Slightly reduced vertical padding */
+    border-bottom: 1px solid #eee; 
+    margin-bottom: 20px;
+    margin-left: -20px; /* Extend tabs to the full width of the main content area */
+    margin-right: -20px;
+}
+
+.role-option {
+    padding: 8px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #666;
+    transition: color 0.3s;
+    flex-grow: 1; /* Make tabs evenly spaced */
+    text-align: center;
+}
+
+.role-option.active {
+    color: var(--main-green);
+    border-bottom: 3px solid var(--main-green); 
+}
+
+/* Auth Form Styling */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 20px 0; /* Padding for the form content */
+}
+
+/* Utility class to hide forms */
+.hidden {
+    display: none;
+}
+
+.auth-form h2 {
+    font-size: 20px;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--dark-green);
+}
+
+.auth-form label {
+    font-size: 14px;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="password"],
+.auth-form input[type="email"],
+.auth-form input[type="number"] {
+    padding: 12px;
+    margin-bottom: 15px; /* Slightly tighter spacing for long form */
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.auth-form input:focus {
+    border-color: var(--main-green);
+}
+
+/* Checkbox Styling */
+.checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    margin-top: 4px; /* Align with text */
+    margin-right: 10px;
+    /* Custom checkbox styling if needed, but browser default is fine */
+}
+
+.checkbox-group label {
+    font-size: 13px;
+    font-weight: normal;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.terms-link {
+    color: var(--main-green) !important;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Button Styling (Login Button from previous design) */
+.sign-in-button {
+    background-color: var(--main-green);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+
+.sign-in-button:hover {
+    background-color: #4CAF50;
+}
+
+/* Button Styling (Sign Up Button - New) */
+.create-account-button {
+    background-color: var(--dark-green); /* Darker green for the sign up button */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    transition: background-color 0.3s;
+}
+
+.create-account-button:hover {
+    background-color: #2e592e; /* Slightly darker on hover */
+}
+
+
+/* Links Styling (Shared) */
+.links {
+    text-align: center;
+    font-size: 14px;
+}
+
+.links a {
+    color: #666; 
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+/* Specific styling for login links */
+#login-form .links a:first-child {
+    display: block; 
+    margin-bottom: 15px;
+    color: #666; 
+}
+
+.signup-link {
+    font-weight: bold;
+    color: var(--signup-link-color) !important;
+}
